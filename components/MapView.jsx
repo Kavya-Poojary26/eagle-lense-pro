@@ -21,22 +21,6 @@ const GeoJSON = dynamic(
   () => import('react-leaflet').then((mod) => mod.GeoJSON),
   { ssr: false }
 );
-const useMap = dynamic(
-  () => import('react-leaflet').then((mod) => mod.useMap),
-  { ssr: false }
-);
-
-function MapController({ center, zoom }) {
-  const map = useMap();
-  
-  useEffect(() => {
-    if (center && zoom) {
-      map.setView(center, zoom);
-    }
-  }, [center, zoom, map]);
-  
-  return null;
-}
 
 export default function MapView({ regionData, analysisResult }) {
   const [overlays, setOverlays] = useState({
