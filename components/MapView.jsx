@@ -172,11 +172,10 @@ export default function MapView({ regionData, analysisResult }) {
         <MapContainer
           center={center}
           zoom={zoom}
+          key={`${center[0]}-${center[1]}-${zoom}`}
           style={{ height: '100%', width: '100%' }}
           zoomControl={true}
         >
-          <MapController center={center} zoom={zoom} />
-          
           {/* Green satellite basemap (Esri World Imagery) */}
           <TileLayer
             attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
